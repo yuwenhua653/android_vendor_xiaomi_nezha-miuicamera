@@ -1,0 +1,167 @@
+// SPDX-License-Identifier: Apache-2.0
+// C1/C2: Stock407 native inputs with the recovered, previously patched camera APK.
+
+soong_namespace {
+    imports: [
+        "device/xiaomi/nezha-miuicamera",
+        "vendor/xiaomi/sm8850-common",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libcamera_algoup_jni.xiaomi",
+    owner: "xiaomi",
+    strip: { none: true },
+    compile_multilib: "64",
+    prefer: true,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system/lib64/libcamera_algoup_jni.xiaomi.so"],
+            shared_libs: [
+                "libbinder",
+                "libcamera_client",
+                "libcamera_metadata",
+                "libcutils",
+                "libgui",
+                "liblog",
+                "libutils",
+                "libvndksupport",
+                "libandroid",
+                "libandroid_runtime",
+                "libbase",
+                "libmedia_jni_utils",
+                "libnativehelper",
+                "libnativewindow",
+                "libui",
+                "android.hidl.token@1.0-utils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libcamera_mianode_jni.xiaomi",
+    owner: "xiaomi",
+    strip: { none: true },
+    compile_multilib: "64",
+    prefer: true,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system/lib64/libcamera_mianode_jni.xiaomi.so"],
+            shared_libs: [
+                "libbinder",
+                "libcamera_client",
+                "libcamera_metadata",
+                "libcutils",
+                "libgui",
+                "liblog",
+                "libutils",
+                "libvndksupport",
+                "libxml2",
+                "libandroid",
+                "libmedia_jni_utils",
+                "libui",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libmicampostproc_client",
+    owner: "xiaomi",
+    strip: { none: true },
+    compile_multilib: "64",
+    prefer: true,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system/lib64/libmicampostproc_client.so"],
+            shared_libs: [
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libhardware",
+                "libnativewindow",
+                "libEGL",
+                "libGLESv2",
+                "libfmq",
+                "libgui",
+                "libui",
+                "libcamera_client",
+                "libcamera_metadata",
+                "libmedia_jni_utils",
+                "libnativehelper",
+                "libhidlbase",
+                "vendor.xiaomi.hardware.campostproc@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.xiaomi.hardware.campostproc@1.0",
+    owner: "xiaomi",
+    strip: { none: true },
+    compile_multilib: "64",
+    prefer: true,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system/lib64/vendor.xiaomi.hardware.campostproc@1.0.so"],
+            shared_libs: [
+                "android.hardware.camera.common@1.0",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libxmi_slow_motion_mein",
+    owner: "xiaomi",
+    strip: { none: true },
+    compile_multilib: "64",
+    prefer: true,
+    device_specific: true,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/odm/lib64/libxmi_slow_motion_mein.so"],
+            shared_libs: [
+                "liblog",
+                "libcdsprpc",
+                "libm",
+                "libdl",
+                "libc",
+            ],
+        },
+    },
+}
+
+android_app_import {
+    name: "MiuiCamera",
+    owner: "xiaomi",
+    apk: "proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk",
+    certificate: "platform",
+    privileged: true,
+    dex_preopt: { enabled: false },
+    // The three manifest Java libraries are optional; miui-cameraopt is not
+    // provided by AOSP. Do not generate a misleading dexpreopt class-loader context.
+    enforce_uses_libs: false,
+}
